@@ -25,7 +25,8 @@ extension PurchasedEntitlement {
             latestPurchaseDate: entitlement.latestPurchaseDate,
             ownershipType: EntitlementOwnershipOption(type: entitlement.ownershipType),
             isSandbox: entitlement.isSandbox,
-            isVerified: entitlement.verification.isVerified
+            isVerified: entitlement.verification.isVerified,
+            isPromotional: entitlement.store == .promotional
         )
     }
 }
