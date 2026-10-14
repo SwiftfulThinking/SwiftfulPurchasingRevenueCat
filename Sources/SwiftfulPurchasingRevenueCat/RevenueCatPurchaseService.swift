@@ -131,5 +131,10 @@ public struct RevenueCatPurchaseService: PurchaseService {
         _ = try await Purchases.shared.logOut()
     }
 
+    public func getCurrentUserId() async -> String? {
+        // RevenueCat's anonymous ids ($RCAnonymousID:...) are not a user; report nil for them
+        Purchases.shared.isAnonymous ? nil : Purchases.shared.appUserID
+    }
+
 }
 
