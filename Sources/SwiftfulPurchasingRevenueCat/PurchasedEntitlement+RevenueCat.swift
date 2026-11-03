@@ -41,6 +41,8 @@ extension EntitlementOwnershipOption {
             self = .familyShared
         case .unknown:
             self = .unknown
+        case .assigned:
+            self = .assigned
         }
     }
 }

@@ -1,13 +1,13 @@
 {
-  "originHash" : "980df61daeaae5d225ae996a8a100e04aae8d8fc7d6b995761b69a17fb5f0e08",
+  "originHash" : "d4ea19c460bcfe7a23fe60434acdda11c09fb308a20657f7dd2a8954f63949a4",
   "pins" : [
     {
       "identity" : "purchases-ios",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RevenueCat/purchases-ios.git",
       "state" : {
-        "revision" : "10a9f1d167b5e0cec5c1186eda04f7f36e0a06f3",
-        "version" : "5.4.0"
+        "revision" : "6c4b9a2b9609f594c2c54f6a18bac26281ffd5ae",
+        "version" : "5.101.0"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SwiftfulThinking/SwiftfulPurchasing.git",
       "state" : {
-        "revision" : "e57df9de1c3c36e84548bf52433a5cd16d8c26fc",
-        "version" : "1.1.1"
+        "revision" : "c980728d9862846ca9eb28c686bc6e7a56fecc30",
+        "version" : "1.1.4"
       }
     }
   ],
