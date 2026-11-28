@@ -15,8 +15,21 @@ extension AnyProduct {
             title: product.localizedTitle,
             subtitle: product.localizedDescription,
             priceString: product.localizedPriceString,
-            productDuration: ProductDurationOption(unit: product.subscriptionPeriod?.unit)
+            productDuration: ProductDurationOption(unit: product.subscriptionPeriod?.unit),
+            price: product.price,
+            currencyCode: product.currencyCode,
+            freeTrialPeriod: ProductPeriod(freeTrialDiscount: product.introductoryDiscount)
         )
+    }
+
+}
+
+extension ProductPeriod {
+
+    init?(freeTrialDiscount discount: RevenueCat.StoreProductDiscount?) {
+        guard let discount, discount.paymentMode == .freeTrial,
+              let unit = ProductDurationOption(unit: discount.subscriptionPeriod.unit) else { return nil }
+        self.init(value: discount.subscriptionPeriod.value, unit: unit)
     }
 
 }

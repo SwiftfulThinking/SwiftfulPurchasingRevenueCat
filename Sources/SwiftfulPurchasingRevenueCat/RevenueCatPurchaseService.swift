@@ -41,8 +41,16 @@ public struct RevenueCatPurchaseService: PurchaseService {
         guard let product = await Purchases.shared.products([productId]).first else {
             throw Error.productNotFound
         }
-        let purchaserInfo = try await Purchases.shared.purchase(product: product)
-        return purchaserInfo.customerInfo.entitlements.all.asPurchasedEntitlements()
+        do {
+            let result = try await Purchases.shared.purchase(product: product)
+            if result.userCancelled {
+                throw PurchaseError.userCancelled
+            }
+            return result.customerInfo.entitlements.all.asPurchasedEntitlements()
+        } catch let error as ErrorCode where error == .purchaseCancelledError {
+            // RevenueCat reports a dismissed purchase sheet as an error; normalize it.
+            throw PurchaseError.userCancelled
+        }
     }
     
     public func checkTrialEligibility(productId: String) async throws -> Bool {
