@@ -27,7 +27,13 @@ public struct RevenueCatPurchaseService: PurchaseService {
     }
 
     public func getUserEntitlements() async throws -> [PurchasedEntitlement] {
-        let customerInfo = try await Purchases.shared.customerInfo()
+        try await getUserEntitlements(forceRefresh: false)
+    }
+
+    /// `forceRefresh: true` skips RevenueCat's customer-info cache and fetches from its backend
+    /// (`.fetchCurrent`); otherwise RevenueCat answers from cache when fresh (`.cachedOrFetched`).
+    public func getUserEntitlements(forceRefresh: Bool) async throws -> [PurchasedEntitlement] {
+        let customerInfo = try await Purchases.shared.customerInfo(fetchPolicy: forceRefresh ? .fetchCurrent : .cachedOrFetched)
         return customerInfo.entitlements.all.asPurchasedEntitlements()
     }
 

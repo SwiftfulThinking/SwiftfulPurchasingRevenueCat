@@ -17,7 +17,7 @@ let package = Package(
     ],
     dependencies: [
         // Here we add the dependency for the SendableDictionary package
-        .package(url: "https://github.com/SwiftfulThinking/SwiftfulPurchasing.git", "1.0.0"..<"2.0.0"),
+        .package(url: "https://github.com/SwiftfulThinking/SwiftfulPurchasing.git", "1.1.6"..<"2.0.0"),
         .package(url: "https://github.com/RevenueCat/purchases-ios.git", "5.100.0"..<"6.0.0")
     ],
     targets: [

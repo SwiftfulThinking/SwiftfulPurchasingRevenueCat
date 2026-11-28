@@ -43,6 +43,7 @@ try await purchaseManager.restorePurchase()
 try await purchaseManager.logIn(userId: "user_123", userAttributes: PurchaseProfileAttributes(email: "hello@example.com"))
 try await purchaseManager.logOut()
 try await purchaseManager.checkTrialEligibility(productId: "product.yearly")
+try await purchaseManager.getEntitlements(behavior: .alwaysFetch) // CustomerInfo with .fetchCurrent (skips RevenueCat's cache)
 try await purchaseManager.updateProfileAttributes(attributes: PurchaseProfileAttributes(mixpanelDistinctId: mixpanelId))
 ```
 
