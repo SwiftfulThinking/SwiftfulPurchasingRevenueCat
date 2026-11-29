@@ -1,5 +1,5 @@
 {
-  "originHash" : "d4ea19c460bcfe7a23fe60434acdda11c09fb308a20657f7dd2a8954f63949a4",
+  "originHash" : "ef4e8f1648db83ba60a7f17293b75c8163239fa4c26b9851ac94792f494a723e",
   "pins" : [
     {
       "identity" : "purchases-ios",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SwiftfulThinking/SwiftfulPurchasing.git",
       "state" : {
-        "revision" : "c980728d9862846ca9eb28c686bc6e7a56fecc30",
-        "version" : "1.1.4"
+        "revision" : "40f0768559ea3d300c1004d10045ee60690b4a1e",
+        "version" : "1.1.6"
       }
     }
   ],
